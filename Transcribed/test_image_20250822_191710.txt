@@ -1,0 +1,9 @@
+oe ~ € HRCKATHON
+Problem statement
+
+Build a lightweight Al system that predicts short-term forest fire
+risk for a specific region using weather and satellite image data.
+The system should output a binary prediction (Fire Likely /
+Unlikely) and provide an explanation using Retrieval-Augmented
+Generation (RAG) powered by IBM Granite and AWS for training
+and IBM Watsonx for explanation.
