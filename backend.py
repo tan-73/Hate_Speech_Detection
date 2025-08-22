@@ -1,12 +1,23 @@
 from fastapi import FastAPI, UploadFile, File
 import os
 import shutil
+from fastapi.middleware.cors import CORSMiddleware
+
+
 
 # Function imports
 from image_transcribe import transcribe_image
 from video_transcribe import transcribe_video
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # or ["http://127.0.0.1:5500"] if serving via Live Server
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 UPLOAD_DIR = "uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
@@ -36,6 +47,8 @@ async def transcribe_video_endpoint (file: UploadFile = File(...)) :
         shutil.copyfileobj(file.file, buffer)
 
     result = transcribe_video(file_path)
+
+    os.remove(file_path)
 
     return result
 

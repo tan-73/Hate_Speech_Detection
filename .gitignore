@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+Transcribed/
+uploads/
+test_image.png
+IBM_Hackathon.mp4
