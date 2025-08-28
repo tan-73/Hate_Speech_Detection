@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FastAPI Transcription Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      border: 1px solid #ccc;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h1>FastAPI Transcription Test</h1>
+
+  <!-- GET request -->
+  <h3>Root Endpoint</h3>
+  <button onclick="getRoot()">GET /</button>
+  <pre id="rootResponse">Click the button to see response</pre>
+
+  <hr>
+
+  <!-- Image Upload -->
+  <h3>Upload Image for Transcription (/upload/)</h3>
+  <input type="file" id="imageInput" accept="image/*">
+  <button onclick="uploadImage()">Upload Image</button>
+  <pre id="imageResponse">Upload an image to see response</pre>
+
+  <hr>
+
+  <!-- Video Upload -->
+  <h3>Upload Video for Transcription (/upload)</h3>
+  <input type="file" id="videoInput" accept="video/*">
+  <button onclick="uploadVideo()">Upload Video</button>
+  <pre id="videoResponse">Upload a video to see response</pre>
+
+  <script>
+    const baseUrl = "http://127.0.0.1:8000";  // your FastAPI server
+
+    // GET /
+    async function getRoot() {
+      let res = await fetch(`${baseUrl}/`);
+      let data = await res.json();
+      document.getElementById("rootResponse").innerText = JSON.stringify(data, null, 2);
+    }
+
+    // POST /upload/ (image)
+    async function uploadImage() {
+      let fileInput = document.getElementById("imageInput");
+      if (fileInput.files.length === 0) {
+        alert("Please select an image first");
+        return;
+      }
+      let formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+
+      let res = await fetch(`${baseUrl}/upload/`, {
+        method: "POST",
+        body: formData
+      });
+      let data = await res.json();
+      document.getElementById("imageResponse").innerText = JSON.stringify(data, null, 2);
+    }
+
+    // POST /upload (video)
+    async function uploadVideo() {
+      let fileInput = document.getElementById("videoInput");
+      if (fileInput.files.length === 0) {
+        alert("Please select a video first");
+        return;
+      }
+      let formData = new FormData();
+      formData.append("file", fileInput.files[0]);
+
+      let res = await fetch(`${baseUrl}/upload`, {
+        method: "POST",
+        body: formData
+      });
+      let data = await res.json();
+      document.getElementById("videoResponse").innerText = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>
